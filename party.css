@@ -1,0 +1,92 @@
+/* Birthday planning: clear packages, selectable décor themes and a sample food menu. */
+.party-section{background:linear-gradient(150deg,#fff8e8,#fffaf4 48%,#f8efff)}
+.party-section h2{margin-bottom:13px}
+.party-intro{margin:0 0 30px;color:var(--muted);max-width:720px}
+.party-planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.party-heading{font-size:clamp(1.28rem,2vw,1.62rem);margin:0 0 12px}
+.party-choice{background:#fff;border:1px solid #ebe1ed;border-radius:24px;box-shadow:0 8px 22px #50326b08;padding:22px;min-width:0}
+.party-classic{border-color:#dfc6f4;background:linear-gradient(155deg,#fff 35%,#fbf6ff)}
+.party-custom{margin-top:16px}
+.package-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.party-choice h4{font-family:var(--heading);font-weight:500;font-size:1.32rem;letter-spacing:-.012em;line-height:1.18;margin:0}
+.package-top p{font-size:.87rem;color:var(--muted);margin-top:4px}
+.package-summary strong{color:var(--ink);font-weight:700}
+.party-price{font:500 clamp(1.5rem,2.4vw,2.1rem)/1.2 var(--heading);color:var(--darkPurple);white-space:nowrap}
+.party-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 14px}
+.party-stats>div{display:flex;gap:10px;align-items:center;padding:12px;border-radius:15px;background:#f1e6ff;line-height:1.25}
+.party-stats>div+div{background:linear-gradient(135deg,#fff3c4,#ffe6a0);box-shadow:inset 0 0 0 1px #f8d87e}
+.party-free{display:inline-block;padding:2px 6px;margin-left:2px;vertical-align:2px;border-radius:7px;background:#6c349e;color:#fff;font:700 .72rem/1.1 Nunito,sans-serif;font-style:normal;letter-spacing:.025em;white-space:nowrap}
+.party-stats svg{width:26px;height:26px;flex:none;color:#7545ba}
+.party-stats>div+div svg{color:#9c6710}
+.party-stats strong,.party-stats small{display:block}
+.party-stats strong{font-size:1.02rem}
+.party-stats small{font-size:.82rem;color:var(--muted);margin-top:3px}
+.party-choice .btn{width:100%;margin-top:14px}
+.party-note{font-size:.91rem;color:var(--muted)}
+.custom-price{font-weight:700;color:var(--darkPurple);font-size:.88rem;background:#f1e6ff;padding:5px 11px;border-radius:20px;white-space:nowrap}
+.party-custom>p{color:var(--muted);margin-top:12px;font-size:.96rem}
+.decoration-card{padding:0;overflow:hidden}
+.decoration-card .party-stage{border-radius:23px 23px 0 0;box-shadow:none}
+.decoration-card .party-stage img{width:100%;aspect-ratio:2.05;max-height:none;object-fit:cover;object-position:50% 52%}
+.decoration-body{padding:18px 22px}
+.addon-price{font:500 1.2rem/1.25 var(--heading);color:var(--darkPurple)}
+.decoration-card fieldset{margin-top:16px}
+.decoration-card legend{font:700 .93rem/1.3 Nunito,sans-serif;margin-bottom:9px}
+.decoration-card .themes label{font-size:.93rem;padding:9px 10px;min-height:45px;border-radius:12px}
+.decoration-card .swatch{width:22px;height:22px}
+.decoration-card .theme-note{margin:12px 0 8px;font-size:.86rem}
+.party-text-link{display:inline-flex;align-items:center;gap:7px;color:var(--darkPurple);font-weight:700;font-size:.94rem;text-decoration:underline;text-underline-offset:4px;padding:5px 0}
+.party-text-link:hover{color:#8c3fcc}
+.party-food-section{margin-top:34px;scroll-margin-top:20px}
+.party-food{display:grid;grid-template-columns:minmax(0,0.74fr) minmax(0,1.26fr);gap:24px;align-items:center;padding:22px}
+.food-intro>p{font-size:.96rem;color:var(--muted);margin:12px 0}
+.food-intro .btn{width:auto}
+.snack-offer{border-radius:18px;padding:16px;background:#f9f4fe;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);align-items:center;gap:16px}
+.food-photo{position:relative;margin:0;display:block;border-radius:15px;background:#fff;overflow:hidden;border:1px solid #eadcf1;text-align:left}
+.food-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.food-photo figcaption{padding:7px 9px;font-size:.72rem;color:var(--muted);text-align:center}
+.food-kicker{font-weight:700;font-size:.86rem;color:#61417e}
+.snack-price{display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;margin:4px 0;color:var(--darkPurple)}
+.snack-price strong{font:500 1.8rem/1.15 var(--heading)}
+.snack-price span{font-size:.9rem}
+.snack-includes{font-size:.88rem;font-weight:700;color:var(--ink);margin-top:7px}.snack-items{margin:3px 0 8px;padding:0 0 0 17px;font-size:.87rem;line-height:1.5}
+.snack-quantity{font-size:.79rem;line-height:1.45;color:#5c4d72}
+.party-bottom{margin-top:22px;padding:22px 24px;border-radius:22px;background:#eadcfb;display:flex;gap:22px;align-items:center;justify-content:space-between}
+.party-bottom h3{font-size:1.55rem;margin-bottom:5px}
+.party-bottom p{font-size:.94rem;color:#5d4674}
+.party-bottom .btn{flex-shrink:0}
+#enquiry .party-addons{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 16px}
+#enquiry .party-addons legend{font:700 14px/1.4 Nunito,sans-serif;margin-bottom:7px}
+.party-addons label{display:flex;align-items:center;gap:7px;font-size:.94rem;min-height:34px}
+.party-addons input{width:19px;height:19px;accent-color:var(--purple)}
+.form-field textarea{font:inherit;background:white;color:var(--ink);border:1px solid #ccbddd;border-radius:10px;padding:11px;width:100%;resize:vertical}
+@media(min-width:1100px){.party-planner{gap:32px}.party-choice{padding:24px}.decoration-card{padding:0}.decoration-body{padding:20px 24px}.party-food{padding:24px}.snack-offer{padding:18px}}
+@media(max-width:900px){.party-planner{gap:18px}.package-top{gap:8px}.party-choice{padding:18px}.decoration-card{padding:0}.decoration-body{padding:16px}.party-food{grid-template-columns:1fr}.snack-offer{grid-template-columns:minmax(0,.65fr) minmax(0,1fr)}.food-photo{max-width:325px}.party-stats{gap:7px}.party-stats>div{gap:7px;padding:9px}.party-stats svg{width:22px;height:22px}.decoration-card .themes label{padding:8px;font-size:.85rem}.party-bottom{padding:20px;gap:14px}}
+@media(max-width:690px){.party-section .wrap{max-width:595px}.party-section h2{margin-bottom:12px}.party-intro{margin-bottom:22px}.party-planner{grid-template-columns:1fr;gap:26px}.party-choice h4{font-size:1.25rem}.party-stats>div{padding:12px}.party-price{font-size:1.7rem}.decoration-card .party-stage img{aspect-ratio:1.65}.party-food-section{margin-top:26px}.party-bottom{display:block}.party-bottom .btn{width:100%;margin-top:14px}.food-intro .btn{width:100%}.party-heading{font-size:1.4rem}}
+@media(max-width:395px){.party-stats>div{padding:9px 7px}.party-stats strong{font-size:.94rem}.party-choice{padding:16px}.decoration-card{padding:0}.decoration-body{padding:14px}.snack-offer{grid-template-columns:1fr;gap:13px;padding:13px}.food-photo{max-width:100%}.food-photo img{aspect-ratio:4/3;max-height:220px}.snack-items{columns:2;column-gap:20px}.snack-items li{break-inside:avoid}.party-bottom{padding:16px}}
+
+/* Keep the package stack and decoration card flush on both edges.
+   Allow the theme photograph to absorb any extra space instead of adding
+   empty padding below its controls. On mobile the cards remain independent. */
+@media(min-width:691px){
+ .party-planner{align-items:stretch}
+ .party-packages,.party-decoration{display:flex;flex-direction:column;min-width:0}
+ .party-custom{flex:1 0 auto;display:flex;flex-direction:column}
+ .party-custom>p{margin-bottom:14px}
+ .party-custom .btn{margin-top:auto}
+ .decoration-card{flex:1 0 auto;display:flex;flex-direction:column}
+ .decoration-card .party-stage{flex:1 0 auto;aspect-ratio:2.05}
+ .decoration-card .party-stage img{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto;object-fit:cover}
+ .decoration-body{flex:0 0 auto}
+}
+
+/* The guest inclusion and optional services are key package details. */
+.party-guests{display:flex;align-items:center;gap:11px;padding:13px 14px;margin-top:16px;border-radius:14px;background:#eaf7f0;border:1px solid #d2ebdc;color:#264f40;font-size:1.04rem;line-height:1.35}
+.party-guests svg{flex:none;color:#387c63}
+.party-classic .party-stats{margin:11px 0 13px}
+.party-addons-note{display:flex;align-items:center;gap:11px;padding:12px 14px;background:#fdf0f5;border:1px solid #f3d9e6;border-radius:14px;color:#572a58;line-height:1.35}
+.party-addons-note svg{flex:none;color:#a4538d}
+.party-addons-note strong,.party-addons-note span{display:block}
+.party-addons-note strong{font-size:1rem;font-weight:700}
+.party-addons-note span{font-size:.92rem;margin-top:3px;color:#61445e}
+@media(max-width:395px){.party-guests,.party-addons-note{padding:11px;gap:9px}.party-guests{font-size:.98rem}.party-addons-note strong{font-size:.95rem}}

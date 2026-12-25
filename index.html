@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funzora | More than just play, Kadawatha</title>
+  <meta name="description" content="Explore Funzora in Kadawatha with Kavi and Zora the tiger cub. Discover indoor play, Learn &amp; Grow activities, birthday parties and supervised play. Opening soon.">
+  <meta name="theme-color" content="#713bbb">
+  <link rel="icon" href="world/tiger/peek.webp" type="image/webp">
+  <link rel="preload" href="assets/fonts/fredoka-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="wonderland.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="adventure.css">
+  <link rel="stylesheet" href="party.css">
+  <link rel="stylesheet" href="party/celebration.css">
+  <link rel="stylesheet" href="toybox.css">
+  <link rel="stylesheet" href="care/supervised.css">
+  <link rel="stylesheet" href="care/play.css">
+  <link rel="preload" href="world/welcome.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="world/kavi/welcome.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="world/tiger/welcome.webp" as="image" fetchpriority="high">
+  <link rel="modulepreload" href="vendor/three.core.min.js">
+  <script src="wonderland.js" defer></script>
+  <script type="module" src="adventure.js"></script>
+  <script type="module" src="gallery.js"></script>
+  <script type="module" src="card-play.js"></script>
+  <script type="module" src="party/celebration.js"></script>
+  <script type="module" src="toybox.js"></script>
+  <script type="module" src="care/supervised.js"></script>
+</head>
+<body id="home">
+<header class="header">
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="Funzora home"><img src="assets/logo.webp" width="192" height="64" alt="Funzora"></a>
+  <nav id="navigation" aria-label="Main navigation"><a href="#home" aria-current="page">Adventure</a><a href="#experiences">Experiences</a><a href="#parties">Birthday parties</a><a href="#supervised">Supervised play</a><a href="#visit">Visit us</a></nav>
+  <div class="navbuttons">
+
+   <button class="btn nav-cta" data-enquire="General enquiry"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.25" y="5" width="17.5" height="16.25" rx="3"/><path d="M3.5 10h17M8 2.8v4m8-4v4m-8 7H8m4 0h.02m4 0h.02m-8 3H8m4 0h.02"/></svg>Plan a visit</button>
+   <a href="#gallery" class="btn phone-exit">Browse site</a>
+   <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span></span></button>
+  </div>
+ </div>
+</header>
+<main>
+<section id="adventure" class="journey" aria-label="My Funzora Adventure">
+ <div class="journey-lock">
+  <div class="story">
+   <div class="theatre" aria-label="Funzora play area" role="group">
+    <img class="poster" alt="Kavi and little Zora waving at the rainbow entrance to the Funzora playground" fetchpriority="high" src="world/welcome.webp" width="1866" height="1230">
+    <canvas id="hall" aria-hidden="true"></canvas>
+    <canvas id="friends" aria-hidden="true"></canvas>
+    <canvas id="cub" aria-hidden="true"></canvas>
+    <canvas id="runner" aria-hidden="true"></canvas>
+    <div class="theatre-actions">
+     <button id="kavi" class="hot" aria-label="Make Kavi jump"></button>
+     <button id="object" class="hot" aria-label="Pop the balloons"><span class="touch-mark" aria-hidden="true"></span></button>
+     <button id="guide" class="hot" aria-label="Ask Zora the tiger for a hint"><span class="thought" aria-hidden="true">Hi, I’m Zora!</span></button>
+    </div>
+   </div>
+   <div class="story-wrap">
+    <div class="chapter-list" aria-live="polite" aria-atomic="true">
+     <div class="chapter active" data-stop="0">
+      <div class="chapter-tag"><span class="pin" aria-hidden="true"></span>Opening soon in Kadawatha</div>
+      <h1>My Funzora<br><span class="accent">Adventure<canvas id="rainbow" width="766" height="80" aria-hidden="true"></canvas><i class="rays" aria-hidden="true"></i></span></h1>
+      <p>Explore our indoor playground with Kavi and Zora, his little tiger friend.</p>
+      <div class="journey-actions">
+       <button class="btn begin" data-walk="1"><svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20" fill="currentColor"><path d="M2 4.1Q2 .9 4.9 2.5L15 8.35Q18 10 15 11.65L4.9 17.5Q2 19 2 15.9Z"/></svg>Start adventure</button>
+       <a href="#gallery" class="btn browse-site"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="19" height="19"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M10 9v11"/></svg>Browse site</a>
+      </div>
+     </div>
+     <div class="chapter" data-stop="1" hidden>
+      <div class="chapter-tag">Indoor Play</div>
+      <h2>Ready, set,<br><span>slide!</span></h2>
+      <p>Kavi’s made a splash in the ball pit! Tap the balls to make them bounce.</p>
+      <div class="journey-actions"><button class="btn" data-walk="2">Visit the market</button><button class="skip" data-enquire="Indoor Play">Ask about play</button></div>
+     </div>
+     <div class="chapter" data-stop="2" hidden>
+      <div class="chapter-tag">Learn &amp; Grow</div>
+      <h2>A little shop.<br><span>Big ideas.</span></h2>
+      <p>Kavi’s the shopkeeper today. Tap the blocks to stack them and help him catch an apple.</p>
+      <div class="journey-actions"><button class="btn" data-walk="3">Join the party</button><button class="skip" data-enquire="Learn &amp; Grow Activities">Ask about activities</button></div>
+     </div>
+     <div class="chapter" data-stop="3" hidden>
+      <div class="chapter-tag">Birthday Parties</div>
+      <h2>Time to<br><span>make a wish!</span></h2>
+      <p>A three-hour birthday for six children and their parents, with <strong>2 hours of FREE play</strong> for the kids. LKR&nbsp;14,500.</p>
+      <div class="journey-actions"><a class="btn" href="#parties">See party packages</a><button class="skip" data-walk="4">Keep exploring</button></div>
+     </div>
+     <div class="chapter" data-stop="4" hidden>
+      <div class="chapter-tag">Supervised Play &amp; Care</div>
+      <h2>Playtime with<br><span>our team.</span></h2>
+      <p>Our team supervises play for up to three hours. Parents can watch live CCTV on their phones.</p>
+      <div class="journey-actions"><button class="btn" data-enquire="Supervised Play &amp; Care">Ask about care</button><button class="skip" data-walk="5">Keep exploring</button></div>
+     </div>
+     <div class="chapter" data-stop="5" hidden>
+      <div class="chapter-tag">Opening soon in Kadawatha</div>
+      <h2>Your turn<br><span>to play!</span></h2>
+      <p>70/1/A Kandy Road, Mahara, Kadawatha.<br>Weekdays 10 AM to 9 PM<br>Weekends 10 AM to 10 PM</p>
+      <div class="journey-actions"><button class="btn" data-enquire="General enquiry">Plan a visit</button><a href="#visit" class="skip">Directions &amp; FAQ</a></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="pathway">
+   <svg class="swoop" aria-hidden="true" viewBox="0 0 1440 50" preserveAspectRatio="none"><path d="M0,19 C208,72 368,25 582,12 C852,-14 1084,74 1440,16 V51 H0Z" fill="#fff"/></svg>
+   <div class="route">
+    <div class="scroll-tip"><span class="mouse" aria-hidden="true"></span><span id="scroll-caption">Scroll to browse</span></div>
+    <a href="#gallery" class="leave-tour" title="Leave the adventure and scroll through the site">Browse site</a>
+    <nav class="stops" aria-label="Adventure stops">
+     <div class="trail" aria-hidden="true"><div></div></div>
+     <button data-walk="0" aria-current="step"><span><img src="world/tiger/peek.webp" alt=""></span>Welcome</button>
+     <button data-walk="1"><span><img src="assets/toy-0.webp" alt=""></span><b>Indoor Play</b><em>Play</em></button>
+     <button data-walk="2"><span><img src="world/stop-0.webp" alt=""></span><b>Learn &amp; Grow</b><em>Learn</em></button>
+     <button data-walk="3"><span><img src="world/stop-1.webp" alt=""></span><b>Birthdays</b><em>Party</em></button>
+     <button data-walk="4"><span><img src="assets/toy-2.webp" alt=""></span><b>Supervised Play</b><em>Care</em></button>
+     <button data-walk="5"><span><img src="world/stop-2.webp" alt=""></span><b>Visit us</b><em>Visit</em></button>
+    </nav>
+    <div class="route-end"><button class="motion-btn" aria-label="Pause animation" title="Pause animation"><span></span></button></div>
+   </div>
+  </div>
+  <div id="voice" class="gallery-status" role="status"></div>
+ </div>
+</section>
+<section class="hero" id="gallery">
+ <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i></div>
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <div class="opening"><span class="shine"></span>More than just play</div>
+   <h2>Little adventures.<br><span class="accent">Big smiles.</span></h2>
+   <p>From a race down the slide to a first turn as shopkeeper, there’s a new game around every corner.</p>
+   <div class="hero-actions"><a class="btn" href="#experiences">Explore experiences</a><button class="hunt-open" aria-haspopup="dialog" aria-controls="hunt"><span class="goldstar" aria-hidden="true"></span><span id="progress">Find Zora</span></button></div>
+   <div class="location"><span class="pin" aria-hidden="true"></span>Mahara, Kadawatha, Sri Lanka</div>
+  </div>
+  <div class="hero-visual" role="region" aria-label="Funzora experiences" aria-roledescription="carousel" data-scene="0">
+   <svg width="0" height="0" class="scene-defs" aria-hidden="true" focusable="false">
+    <defs>
+     <!-- Lift the indoor photo's midtones while retaining detail in the windows. -->
+     <filter id="indoor-light" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feComponentTransfer>
+       <feFuncR type="table" tableValues="0 .16 .335 .475 .605 .72 .827 .92 1"/>
+       <feFuncG type="table" tableValues="0 .16 .335 .475 .605 .72 .827 .92 1"/>
+       <feFuncB type="table" tableValues="0 .16 .335 .475 .605 .72 .827 .92 1"/>
+      </feComponentTransfer>
+      <feColorMatrix type="saturate" values="1.48"/>
+     </filter>
+    </defs>
+   </svg>
+   <div class="photo-frame">
+    <div class="gallery-window" id="photos" tabindex="0" aria-label="Experience photos. Swipe or use the left and right arrow keys to explore." role="group">
+     <figure class="gallery-face" data-name="Indoor Play" data-section="indoor" role="group" aria-roledescription="slide" aria-label="1 of 4, Indoor Play">
+      <img class="hero-photo" width="1448" height="1086" loading="lazy" draggable="false" src="assets/hero.jpg" alt="Two children laughing together on a lavender slide in a ball pit">
+     </figure>
+     <figure class="gallery-face" data-name="Birthday Parties" data-section="parties" role="group" aria-roledescription="slide" aria-label="2 of 4, Birthday Parties" aria-hidden="true">
+      <img class="hero-photo" width="1180" height="1180" draggable="false" src="assets/birthday-hero.webp" alt="Children celebrating with a rainbow birthday cake and pastel balloons">
+     </figure>
+     <figure class="gallery-face" data-name="Learn &amp; Grow" data-section="learn" role="group" aria-roledescription="slide" aria-label="3 of 4, Learn and Grow" aria-hidden="true">
+      <img class="hero-photo" width="1448" height="1086" draggable="false" src="assets/learning.jpg" alt="Children playing shop with toy fruit and vegetables">
+     </figure>
+     <figure class="gallery-face" data-name="Supervised Play" data-section="supervised" role="group" aria-roledescription="slide" aria-label="4 of 4, Supervised Play" aria-hidden="true">
+      <img class="hero-photo" width="1254" height="1254" draggable="false" src="assets/play-team-high-five.webp" alt="An attendant and a child raise their hands for a high five over a tower of blocks">
+     </figure>
+    </div>
+    <button class="browse before" aria-label="Previous experience" aria-controls="photos"></button>
+    <button class="browse after" aria-label="Next experience" aria-controls="photos"></button>
+    <div class="slide-tools">
+     <a href="#indoor" class="slide-link" aria-label="Explore Indoor Play">Indoor Play</a>
+     <div class="gallery-controls">
+      <div class="selections" role="group" aria-label="Choose a photo">
+       <button aria-label="Show Indoor Play" aria-current="true"></button>
+       <button aria-label="Show Birthday Parties"></button>
+       <button aria-label="Show Learn and Grow"></button>
+       <button aria-label="Show Supervised Play"></button>
+      </div>
+      <button class="autoplay" aria-label="Pause slideshow"><span></span></button>
+     </div>
+    </div>
+   </div>
+   <span class="gallery-status" role="status"></span>
+   <button class="balloons" aria-label="Make the balloons dance"><img width="330" height="330" src="assets/toy-3.webp" alt=""></button>
+   <span class="shine s1" aria-hidden="true"></span><span class="shine s2" aria-hidden="true"></span><span class="shine s3" aria-hidden="true"></span>
+   <button class="zora zora-hello" data-star="hello" aria-label="Find Zora by the photo carousel">
+    <span class="pose"><img fetchpriority="high" src="world/tiger/hello.webp" width="336" height="420" alt=""></span>
+    <span class="speech" aria-hidden="true">Hi, I’m Zora!</span>
+   </button>
+   <button class="toy-launch" aria-label="Bounce the balls">
+    <span class="stand-in" aria-hidden="true"><i class="ball lavender"></i><i class="ball sunshine"></i><i class="ball lagoon"></i></span>
+    <canvas id="plaything" aria-hidden="true"></canvas>
+   </button>
+   <canvas id="sprinkles" aria-hidden="true"></canvas>
+  </div>
+ </div>
+ <div class="cloudbank" aria-hidden="true"></div>
+</section>
+<div class="value-strip">
+ <div class="wrap values">
+  <div class="value"><img src="assets/toy-0.webp" width="74" height="74" alt=""><div><strong>Indoor adventures</strong><small>Play, rain or shine</small></div></div>
+  <div class="value"><img src="assets/toy-1.webp" width="74" height="74" alt=""><div><strong>Meaningful moments</strong><small>Explore, learn and celebrate</small></div></div>
+  <div class="value"><img src="assets/toy-2.webp" width="74" height="74" alt=""><div><strong>Peace of mind</strong><small>Supervised play options</small></div></div>
+ </div>
+</div>
+<section id="experiences" class="content" aria-labelledby="experience-title">
+ <svg width="0" height="0" class="scene-defs" aria-hidden="true" focusable="false">
+  <defs><g id="tap-icon" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none">
+   <path d="M10 14.5V6.8a1.6 1.6 0 1 1 3.2 0v4l5.3 1.1a2.4 2.4 0 0 1 1.9 2.7l-.7 4.3a3.1 3.1 0 0 1-3.1 2.6h-5.1c-1.1 0-1.8-.4-2.6-1.4l-4.2-5.4c-1.1-1.4.7-3.1 2.1-2.2z"/>
+   <path d="M6.5 8.5a5.4 5.4 0 1 1 10.3 0"/>
+  </g></defs>
+ </svg>
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">Discover Funzora</div>
+   <h2 id="experience-title">Something for every <span>little explorer.</span></h2>
+   <p>Tap a picture to play with Kavi and Zora.</p>
+  </div>
+  <div class="experience-grid">
+   <article class="experience indoor" id="indoor">
+    <button type="button" class="play-scene" data-toy="ball" aria-describedby="ball-scene">
+     <span class="scene-frame" aria-hidden="true">
+      <img class="scene-photo" loading="lazy" width="960" height="640" src="assets/scenes/ball-pit.webp" alt="">
+      <canvas width="960" height="640"></canvas>
+     </span>
+     <span class="play-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><use href="#tap-icon"></use></svg><span>Bounce the ball</span></span>
+    </button>
+    <span hidden id="ball-scene">Kavi and Zora in the ball pit</span>
+    <div class="experience-body"><h3>Indoor Play</h3><p>Race down the slide, dive into the ball pit and meet new friends along the way.</p><button class="text-button" data-enquire="Indoor Play">Enquire about play</button></div>
+   </article>
+   <article class="experience birthday">
+    <button type="button" class="play-scene" data-toy="cake" aria-describedby="cake-scene">
+     <span class="scene-frame" aria-hidden="true">
+      <img class="scene-photo" loading="lazy" width="960" height="640" src="assets/scenes/party.webp" alt="">
+      <canvas width="960" height="640"></canvas>
+     </span>
+     <span class="play-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><use href="#tap-icon"></use></svg><span>Light the candles</span></span>
+    </button>
+    <span hidden id="cake-scene">Kavi and Zora making a birthday wish</span>
+    <div class="experience-body"><h3>Birthday Parties</h3><p>Celebrate for three hours with six children and their parents, including two hours of free play for the kids.</p><a class="text-button" href="#parties">Explore party packages</a></div>
+   </article>
+   <article class="experience learning" id="learn">
+    <button type="button" class="play-scene" data-toy="blocks" aria-describedby="blocks-scene">
+     <span class="scene-frame" aria-hidden="true">
+      <img class="scene-photo" loading="lazy" width="960" height="640" src="assets/scenes/workshop.webp" alt="">
+      <canvas width="960" height="640"></canvas>
+     </span>
+     <span class="play-label"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><use href="#tap-icon"></use></svg><span>Stack the blocks</span></span>
+    </button>
+    <span hidden id="blocks-scene">Kavi and Zora at the building table</span>
+    <div class="experience-body"><h3>Learn &amp; Grow</h3><p>Build a tower, run a pretend shop and practise taking turns with friends.</p><button class="text-button" data-enquire="Learn &amp; Grow Activities">Enquire about activities</button></div>
+   </article>
+  </div>
+  <div class="scene-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+ </div>
+</section>
+<section id="supervised" class="supervised" aria-labelledby="care-title">
+ <div class="care-flight">
+     <svg class="care-plane" width="100%" height="100%" fill="none" aria-hidden="true">
+
+      <path class="glide-trail" stroke="#9569de" stroke-width="2.2" stroke-dasharray="4 8" stroke-linecap="round"/>
+      <g class="sky-sparks"></g>
+      <g class="aircraft"><g class="folds" stroke-linejoin="round" stroke-width="1.2"></g>
+      <g class="plane-rider">
+       <ellipse cx="0" cy="1" rx="38" ry="8" fill="#44147e" opacity=".36"/>
+       <image href="care/rider-0.webp" x="-78" y="-136" width="150" height="150" visibility="hidden"/>
+       <image href="care/rider-1.webp" x="-76" y="-136" width="150" height="150"/>
+       <image href="care/rider-2.webp" x="-78" y="-136" width="150" height="150" visibility="hidden"/>
+       <image href="care/rider-3.webp" x="-76" y="-136" width="150" height="150" visibility="hidden"/>
+      </g>
+      </g>
+     </svg>
+    <button class="care-spot fly-spot" aria-label="Fly with Zora on the purple paper plane"></button>
+ </div>
+ <div class="wrap care-wrap">
+  <div class="care-welcome">
+   <div class="care-lead">
+    <div class="eyebrow">Supervised play &amp; care</div>
+    <h2 id="care-title">They play and learn.<br><span>You stay connected.</span></h2>
+    <p>For <strong>up to 3 hours</strong>, our team stays with your child, joins in their games and helps them practise taking turns, sharing and trying new things.</p>
+    <p>During the session, authorised parents can check in from their phone using <strong>live CCTV.</strong></p>
+    <div class="care-actions"><button class="btn" data-enquire="Supervised Play &amp; Care">Enquire about supervised play</button><a href="#parent-view">See a sample view</a></div>
+   </div>
+   <div class="care-art">
+    <div class="care-illustration" role="img" aria-label="A Funzora team member cheers as two children take turns catching a ball">
+     <span class="care-sky"></span><span class="care-cloud"></span><span class="care-cloud second"></span>
+     <div class="care-rug"></div>
+     <img class="care-person care-adult" src="care/guide.webp" width="550" height="1024" loading="lazy" alt="">
+     <span class="care-person care-boy" data-pose="0"><img loading="lazy" draggable="false" src="care/toss-0.webp" alt=""><img loading="lazy" draggable="false" src="care/toss-1.webp" alt=""><img loading="lazy" draggable="false" src="care/toss-2.webp" alt=""></span>
+     <span class="care-person care-girl" data-pose="0"><img loading="lazy" draggable="false" src="care/toss-3.webp" alt=""><img loading="lazy" draggable="false" src="care/toss-4.webp" alt=""><img loading="lazy" draggable="false" src="care/toss-5.webp" alt=""></span>
+     <span class="care-shine spark-a"></span><span class="care-shine spark-b"></span><span class="care-shine spark-c"></span>
+    </div>
+    <button class="pass-ball" type="button" aria-label="Pass the ball to the other child"><img src="care/ball.webp" alt="" draggable="false"></button>
+    <button class="care-spot build-spot" aria-label="Add the blue block to the tower"><img src="assets/toybox/block-1.webp" draggable="false" alt=""></button>
+    <button class="care-spot shine-spot" aria-label="Make the star sparkle"><img src="care/star.webp" alt="" draggable="false"></button>
+    <button class="phone-link"><svg width="23" height="23" aria-hidden="true"><use href="#tap-icon"></use></svg>Play on the phone</button>
+    <button type="button" class="care-blocks" aria-label="Stack the alphabet blocks">
+     <img loading="lazy" src="assets/toybox/block-0.webp" alt=""><img loading="lazy" src="assets/toybox/block-2.webp" alt=""><img loading="lazy" src="assets/toybox/block-1.webp" alt="">
+    </button>
+   </div>
+  </div>
+  <div class="parent-view" id="parent-view">
+   <div class="parent-copy">
+    <div class="eyebrow">For parents</div>
+    <h3>How to check in</h3>
+    <div class="care-row">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
+     <div><h4>Plan your child’s session</h4><p>Tell us your child’s age and preferred time. We’ll confirm suitability, availability and how to access the camera view.</p></div>
+    </div>
+    <div class="care-row">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18.5h4M9 6h6"/><rect x="8" y="10" width="5" height="4" rx="1"/><path d="M13 11l3-1v4l-3-1"/></svg>
+     <div><h4>Watch while they play</h4><p>Open the live view on your phone during the session. Only authorised parents have viewing access. Our team supervises the children in person throughout.</p></div>
+    </div>
+   </div>
+   <div class="care-demo">
+    <div class="view-switch" role="group" aria-label="Choose a phone view">
+     <button type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg>For parents</button>
+     <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8Q20 5 21 12L22 17Q22 22 16 16H8Q2 22 2 17L3 12Q4 5 8 5ZM6 11h4M8 9v4M15 12h.1M18 10h.1"/></svg>For kids</button>
+    </div>
+    <div class="care-screen">
+     <div class="care-photo" id="activity-view">
+      <img src="assets/play-1.webp" width="880" height="549" alt="A team member helps two children build a tower" loading="lazy">
+      <img hidden src="care/market.webp" width="1080" height="537" alt="A team member and two children take turns at a pretend fruit shop" loading="lazy">
+      <img hidden src="care/balls.webp" width="1080" height="537" alt="A team member stays beside children playing catch in the ball pit" loading="lazy">
+      <span class="care-example">Illustration · Not live</span>
+     </div>
+     <div class="play-desk" id="care-games" role="group" aria-label="Play on the phone" aria-describedby="play-instructions" hidden></div>
+    </div>
+    <div class="care-options" role="group" aria-label="Explore example activities">
+     <button type="button" aria-pressed="true" aria-controls="activity-view">Blocks</button>
+     <button type="button" aria-pressed="false" aria-controls="activity-view">Mini market</button>
+     <button type="button" aria-pressed="false" aria-controls="activity-view">Ball pit</button>
+    </div>
+    <div class="play-complete" hidden><button type="button" class="replay-toys">Play again</button><button type="button" class="next-toys">Next game</button></div>
+    <p id="play-instructions" class="activity-note" aria-live="polite">Our team helps children match colours and take turns building a tower.</p>
+   </div>
+  </div>
+  <a class="party-letter" href="#parties"><img width="86" height="65" src="care/invitation.webp" alt=""><span>You're invited!</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ </div>
+</section>
+<section id="parties" class="content party-section" aria-labelledby="birthday-title" data-palette="1">
+ <div class="party-sky" aria-hidden="true"><div class="party-haze"></div><div class="party-dust"></div></div>
+ <div class="wrap">
+  <div class="party-hello">
+   <div class="party-bunch"></div>
+  <div class="eyebrow">Make a wish!</div>
+  <h2 id="birthday-title">Big celebrations for little birthdays.</h2>
+  <p class="party-intro">Choose your party package, explore the decorations and let us help with the food. Make their special day their own.</p>
+  </div>
+  <div class="party-planner">
+   <div class="party-wing west"></div><div class="party-wing east"></div>
+   <div class="party-packages">
+    <h3 class="party-heading">Choose your party package</h3>
+    <article class="party-choice party-classic">
+     <div class="package-top"><div><h4>Little Celebrations</h4><p class="package-summary"><strong>3-hour party package</strong></p></div><strong class="party-price">LKR 14,500</strong></div>
+     <div class="party-guests"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v2"/></svg><strong>6 children and their parents</strong></div>
+     <div class="party-stats">
+      <div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v7H4zM4 15c3 1.8 5 1.8 8 0 3 1.8 5 1.8 8 0M7 12V9m5 3V9m5 3V9M7 6v.5M12 6v.5M17 6v.5"/></svg><span><strong>1 hour</strong><small>Party time</small></span></div>
+      <div class="party-free-play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M19 2v4M17 4h4"/></svg><span><strong>2 hours <em class="party-free">FREE</em></strong><small>Indoor play</small></span></div>
+     </div>
+     <div class="party-addons-note"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H7.5a2.5 2.5 0 1 1 2.3-3.5L12 8Zm0 0h4.5a2.5 2.5 0 1 0-2.3-3.5L12 8Z"/></svg><div><strong>Food &amp; decorations</strong><span>Can be arranged separately</span></div></div>
+     <button class="btn" data-enquire="Birthday Parties" data-package="classic">Enquire about this package</button>
+    </article>
+    <article class="party-choice party-custom">
+     <div class="package-top"><div><h4>Your Party, Your Way</h4><p>Custom party package</p></div><span class="custom-price">Custom quote</span></div>
+     <p>Need more children, different play time or a personalised celebration? Talk to our team to tailor the details to your needs.</p>
+     <button class="btn secondary" data-enquire="Birthday Parties" data-package="custom">Discuss a custom party</button>
+    </article>
+   </div>
+   <div class="party-decoration">
+    <h3 class="party-heading">Make it magical</h3>
+    <div class="party-choice decoration-card">
+     <div class="party-stage" id="stage">
+      <img src="assets/theme-1.webp" width="720" height="539" id="theme-image" loading="lazy" alt="Magical Purple party with lilac balloons and a gold moon">
+      <span class="theme-caption" aria-live="polite">Magical Purple</span>
+     </div>
+     <div class="decoration-body">
+      <div class="package-top"><h4>Optional decorations</h4><strong class="addon-price">From LKR 11,500</strong></div>
+      <fieldset><legend>Try a party theme</legend>
+       <div class="themes">
+        <label><input type="radio" name="theme" value="Princess Pink"><span aria-hidden="true" class="swatch pink"></span>Princess Pink</label>
+        <label><input type="radio" name="theme" value="Magical Purple" checked><span aria-hidden="true" class="swatch purple"></span>Magical Purple</label>
+        <label><input type="radio" name="theme" value="Ocean Blue"><span aria-hidden="true" class="swatch blue"></span>Ocean Blue</label>
+        <label><input type="radio" name="theme" value="Rainbow Fantasy"><span aria-hidden="true" class="swatch rainbow"></span>Rainbow Fantasy</label>
+       </div>
+      </fieldset>
+      <p class="theme-note">Illustrative themes. Our team will confirm the decoration design, availability and final price with you.</p>
+      <button class="party-text-link" data-enquire="Birthday Parties" data-addons="decor">Discuss your decorations <span aria-hidden="true">→</span></button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="party-food-section" id="party-food">
+   <div class="party-food-title">
+    <h3 class="party-heading">Let's plan the food</h3>
+    <button class="chef-zora" type="button" aria-label="Ask Chef Zora for a cupcake">
+     <img loading="lazy" width="540" height="627" src="party/chef.webp" alt="" class="chef-portrait">
+     <img loading="lazy" src="party/cupcake.webp" alt="" class="chef-treat">
+     <span class="chef-note" role="status"></span>
+    </button>
+   </div>
+   <div class="party-choice party-food">
+    <div class="food-intro">
+     <h4>Food for little guests &amp; grown-ups</h4>
+     <p>We can arrange food to suit your celebration. Share your preferred menu, number of guests and any dietary requirements with our team. We'll discuss the available options and confirm the price.</p>
+     <button class="btn secondary" data-enquire="Birthday Parties" data-addons="food">Discuss food &amp; menus</button>
+    </div>
+    <div class="snack-offer">
+     <figure class="food-photo">
+      <img src="assets/party-snacks.webp" alt="Illustrative snack pack with a fish roll, sandwich, mini burger and banana cake on a pastel party tray" width="1200" height="900" loading="lazy">
+      <figcaption>Sample serving illustration</figcaption>
+     </figure>
+     <div class="snack-copy">
+      <div class="food-kicker">Sample snack package · 15 packs</div>
+      <div class="snack-price"><strong>LKR 8,500/-</strong><span>total</span></div>
+      <p class="snack-includes">Each pack includes</p><ul class="snack-items"><li>1 fish roll</li><li>1 sandwich</li><li>1 mini burger</li><li>1 piece of banana cake</li></ul>
+      <p class="snack-quantity">Other quantities and food choices can be discussed with our team.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="wish-scene" id="birthday-wish">
+   <div class="wish-setting" aria-hidden="true"></div>
+   <div class="wish-table">
+    <button type="button" class="wish-host zora" data-star="hug" aria-label="Find Zora holding a birthday present"><span class="wish-gift pose"><img loading="lazy" width="430" height="627" src="party/present.webp" alt=""></span></button>
+    <button class="wish-cake" type="button" aria-label="Blow out the birthday candles">
+     <img loading="lazy" width="600" height="610" src="party/cake.webp" alt="">
+     <span class="cake-stars" aria-hidden="true"></span>
+     <span class="candles" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <div class="wish-copy"><h3 aria-live="polite">Make a wish!</h3><button type="button" class="wish-tap"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><use href="#tap-icon"></use></svg><span>Tap the candles</span></button></div>
+   </div>
+  </div>
+  <div class="party-bottom">
+   <div><h3>Let's plan their special day.</h3><p>Contact our team for availability, menu choices and a personalised party quote.</p></div>
+   <button class="btn" data-enquire="Birthday Parties">Get more party information</button>
+  </div>
+ </div>
+</section>
+<section id="visit" class="content">
+ <div class="wrap visit-grid">
+  <div><div class="eyebrow">Come find us</div><h2>Let’s make happy memories.</h2><p>Funzora is opening soon in Mahara, Kadawatha. Get in touch for opening updates and help planning your visit.</p>
+   <div class="address-card">
+    <button class="zora zora-peek" data-star="peek" aria-label="Find Zora by our address"><span class="pose"><img loading="lazy" src="world/tiger/peek.webp" width="256" height="256" alt=""></span></button>
+    <h3>Funzora, Kadawatha</h3><p>70/1/A Kandy Road, Mahara, Kadawatha, Sri Lanka</p><p><strong>Planned opening hours</strong><br>Monday–Friday: 10 AM–9 PM<br>Saturday–Sunday: 10 AM–10 PM</p><a href="https://www.google.com/maps/search/?api=1&amp;query=70%2F1%2FA+Kandy+Road+Mahara+Kadawatha+Sri+Lanka" target="_blank" rel="noopener">View address on Google Maps</a>
+   </div>
+  </div>
+  <div class="faq"><h3>Frequently asked questions</h3>
+   <details><summary>When is Funzora opening?</summary><p>We are preparing to welcome you soon! Contact us on WhatsApp for the latest opening updates.</p></details>
+   <details><summary>Can I arrange a birthday celebration?</summary><p>Yes! Our LKR 14,500 party package welcomes 6 children and their parents for 3 hours in total: 1 hour of party time plus 2 hours of complimentary indoor play for the children. Food and decorations can be arranged separately. Optional decorations start at LKR 11,500. We also arrange food and personalised packages. <a href="#parties">Explore the packages and sample menu</a>, then contact our team for a quote.</p></details>
+   <details><summary>What is supervised play?</summary><p>Children can enjoy up to three hours of play with our team. Authorised parents can check in using live CCTV. Please ask us about suitability and availability.</p></details>
+   <details><summary>How do I plan a visit?</summary><p>Choose “Plan a visit” to prepare a WhatsApp message. Our team can share opening updates and help you plan an experience.</p></details>
+  </div>
+ </div>
+</section>
+<section class="final-cta"><div class="wrap"><div><h2>Their next adventure starts here.</h2><p>Get in touch and be part of the Funzora journey.</p></div><button class="btn" data-enquire="General enquiry">Plan a visit</button></div></section>
+</main>
+<footer class="footer">
+ <div class="wrap"><div class="footer-top"><div><a href="#home"><img src="assets/logo.webp" width="175" height="58" alt="Funzora"></a><p>More than just play.</p></div><div><h3>Discover</h3><a href="#experiences">Experiences</a><a href="#parties">Birthday parties</a><a href="#supervised">Supervised play</a></div><div><h3>Contact</h3><a href="https://wa.me/94701350020" target="_blank" rel="noopener">+94 70 135 0020</a><a href="mailto:funzoraworld@gmail.com">funzoraworld@gmail.com</a><a href="#visit">Mahara, Kadawatha</a></div></div><div class="footer-bottom"><span>© Funzora (Pvt) Ltd.</span><small>Concept imagery and decorations are illustrative.</small></div></div>
+</footer>
+<aside id="toy-pole" class="toy-pole" aria-label="Funzora Play Zone">
+ <button class="toy-pole-toggle" type="button" aria-controls="toy-pole-toys" aria-expanded="true" title="Show or hide games"><img src="world/tiger/peek.webp" width="44" height="44" alt=""><span>Play</span></button>
+ <div id="toy-pole-toys" class="toy-pole-toys">
+  <button class="toy-pole-item" type="button" data-toy-open="0" data-name="Box Adventure" aria-label="Play Box Adventure" aria-haspopup="dialog"><img src="play/icon0.webp" alt=""></button>
+  <button class="toy-pole-item" type="button" data-toy-open="1" data-name="Colour with Zora" aria-label="Play Colour with Zora" aria-haspopup="dialog"><img src="play/icon1.webp" alt=""></button>
+  <button class="toy-pole-item" type="button" data-toy-open="2" data-name="Zora’s Funzora Run" aria-label="Play Zora’s Funzora Run" aria-haspopup="dialog"><img src="play/icon2.webp" alt=""></button>
+ </div>
+</aside>
+<dialog id="toy-drawer" aria-label="Funzora Play Zone">
+ <div class="zone">
+  <header class="zone-head">
+   <img class="zone-logo" src="assets/logo.webp" alt="Funzora">
+   <div class="games" role="group" aria-label="Choose your game">
+    <button data-game="0" aria-label="Zora’s Box Adventure"><img src="play/icon0.webp" alt=""><span>Box Adventure</span></button>
+    <button data-game="1" aria-label="Colour with Zora"><img src="play/icon1.webp" alt=""><span>Colour with Zora</span></button>
+    <button data-game="2" aria-label="Zora’s Funzora Run"><img src="play/icon2.webp" alt=""><span>Funzora Run</span></button>
+   </div>
+   <button class="zone-close" aria-label="Close Play Zone" title="Close">×</button>
+  </header>
+  <div class="playworld">
+   <div class="zone-levels" role="group" aria-label="Choose a level"></div>
+   <div class="gameview"></div>
+   <div class="zone-reward" hidden></div>
+  </div>
+  <div class="exit-cub" aria-hidden="true"><i></i><span></span></div>
+ </div>
+</dialog>
+<dialog id="enquiry" aria-labelledby="enquiry-title">
+ <form class="dialog-inner" id="enquiry-form">
+  <div class="dialog-header"><h2 id="enquiry-title">Plan your experience</h2><button type="button" class="close-dialog" aria-label="Close enquiry">×</button></div>
+  <p class="hint">We’ll open a WhatsApp message for you to review and send to Funzora.</p>
+  <div class="form-field"><label for="service">I’m interested in</label><select id="service"><option>General enquiry</option><option>Indoor Play</option><option>Birthday Parties</option><option>Learn &amp; Grow Activities</option><option>Supervised Play &amp; Care</option></select></div>
+  <div id="party-fields" hidden>
+   <div class="form-field"><label for="party-package">Party package</label><select id="party-package"><option value="classic">6 kids + parents · 3-hour party — LKR 14,500</option><option value="custom">Custom party — request a quote</option><option value="undecided">Not sure yet</option></select></div>
+   <div id="custom-guest-fields" hidden>
+    <div class="form-field"><label for="party-guests">Number of children (optional)</label><input type="number" inputmode="numeric" min="1" id="party-guests" placeholder="e.g. 10"></div>
+    <div class="form-field"><label for="party-time">Preferred play time (optional)</label><input id="party-time" maxlength="80" placeholder="e.g. 3 hours"></div>
+   </div>
+   <fieldset class="party-addons"><legend>What would you like to arrange?</legend>
+    <label><input type="checkbox" id="party-decor"> Decorations</label>
+    <label><input type="checkbox" id="party-catering"> Food &amp; catering</label>
+   </fieldset>
+   <div class="form-field" id="catering-field" hidden><label for="party-menu-notes">Food preferences &amp; quantity (optional)</label><textarea id="party-menu-notes" rows="3" maxlength="400" placeholder="e.g. 15 sample snack packs, or a different menu"></textarea></div>
+  </div>
+  <div class="form-field" id="theme-field" hidden><label for="enquiry-theme">Party theme (optional)</label><select id="enquiry-theme"><option value="">Decide later</option><option>Princess Pink</option><option>Magical Purple</option><option>Ocean Blue</option><option>Rainbow Fantasy</option></select></div>
+  <div class="form-field"><label for="name">Your name</label><input id="name" placeholder="Your first name" autocomplete="given-name" required maxlength="80" pattern=".*\S.*"></div>
+  <div class="form-field"><label for="date">Preferred date (optional)</label><input id="date" type="date"></div>
+  <button class="btn form-submit" type="submit">Continue to WhatsApp</button>
+  <p class="dialog-footer">Our team will confirm availability with you.</p>
+ </form>
+</dialog>
+<dialog id="hunt" aria-labelledby="hunt-heading">
+ <div class="dialog-inner">
+  <button type="button" class="close-dialog" aria-label="Close star hunt">×</button>
+  <img id="hunt-picture" width="128" height="160" src="world/tiger/jump.webp" alt="">
+  <h2 id="hunt-heading">Can you find Zora?</h2>
+  <div class="score" aria-hidden="true"><i class="goldstar"></i><i class="goldstar"></i><i class="goldstar"></i></div>
+  <p id="hunt-copy"></p>
+  <button class="btn" id="hunt-action">Let’s play</button>
+  <button class="text-button" id="get-hint" aria-controls="clue">Give me a clue</button>
+  <p id="clue" aria-live="polite" hidden></p>
+ </div>
+</dialog>
+<div role="status" aria-live="polite" class="toast"></div>
+</body>
+</html>

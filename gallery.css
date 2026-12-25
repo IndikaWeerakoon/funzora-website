@@ -1,0 +1,105 @@
+/* The carousel has fixed dimensions, including before the 3D module starts. */
+.hero-visual{--rim:#d8bfff;--glow:#eadbff;--size:46px;--inset:14px}
+.hero-visual[data-scene="1"]{--rim:#ffbbd9;--glow:#ffe0ef}
+.hero-visual[data-scene="2"]{--rim:#ffdb87;--glow:#fff2c7}
+.hero-visual[data-scene="3"]{--rim:#96dee9;--glow:#d4f7ff}
+.hero-visual:before{content:"";position:absolute;inset:-9% -12%;border-radius:50%;background:var(--glow);filter:blur(46px);opacity:.57;z-index:-1;transition:background .5s;pointer-events:none}
+.photo-frame{box-shadow:7px 12px 0 var(--rim),0 14px 34px #6f2b9612;transition:box-shadow .5s;isolation:isolate;background:#e5d5f7}
+.gallery-window{position:relative;width:100%;height:clamp(390px,38.2vw,518px);overflow:hidden;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.gallery-window.is-dragging{cursor:grabbing}
+.gallery-window:focus-visible{outline:none}
+.photo-frame:has(.gallery-window:focus-visible){outline:3px solid #693db8;outline-offset:4px}
+.gallery-face{position:absolute;width:100%;height:100%;margin:0;overflow:hidden;backface-visibility:hidden;pointer-events:none!important}
+.gallery-window:not(.ready) .gallery-face:not(:first-child){display:none}
+.gallery-window .hero-photo{width:100%;height:100%;object-fit:cover;pointer-events:none;object-position:center center}
+.gallery-face[data-section=indoor] .hero-photo{object-position:58% 51%;filter:url(#indoor-light)}
+/* Concentrate the shade behind the white title and controls, leaving the ball pit in daylight. */
+.hero-visual[data-scene="0"] .photo-frame:after{
+ --shade-height:110px;
+ background:radial-gradient(ellipse 190px var(--shade-height) at 50% calc(100% - 22px),#2b124faa 0%,#2b124f88 40%,transparent 100%),
+            linear-gradient(0deg,#31154f91 0%,#351a5424 56%,transparent 100%) bottom / 100% var(--shade-height) no-repeat;
+}
+@media(max-width:560px){
+ .hero-visual[data-scene="0"] .photo-frame:after{--shade-height:88px}
+}
+.gallery-face[data-section=learn] .hero-photo{object-position:53% center}
+.gallery-face[data-section=parties] .hero-photo{object-position:center 35%}
+.photo-frame:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(0deg,#24123ccf 0%,#32194684 13%,transparent 34%)}
+.browse{position:absolute;top:50%;transform:translateY(-50%);width:var(--size);height:var(--size);display:grid;place-items:center;border-radius:50%;background:#fffffff2;color:#54208c;box-shadow:0 4px 15px #3219512b;z-index:3;transition:scale .18s,background .18s;transform-origin:50% 0}
+.browse:before{content:"";width:11px;height:11px;border-top:3px solid currentColor;border-right:3px solid currentColor;border-radius:1.5px;transform:translateX(-2px) rotate(45deg)}
+.browse.before{left:var(--inset)}
+.browse.before:before{transform:translateX(2px) rotate(-135deg)}
+.browse.after{right:var(--inset)}
+.browse:hover{scale:1.075;background:white}
+.browse:active{scale:.9}
+.slide-tools{position:absolute;z-index:2;bottom:7px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.slide-tools>*{pointer-events:auto}
+.slide-link{font:500 clamp(1.32rem,2.18vw,1.95rem)/1.2 var(--heading);text-shadow:0 2px 9px #16032e85;color:#fff;display:flex;align-items:center;justify-content:center;white-space:nowrap;text-align:center;padding:6px 12px 4px;min-height:42px}
+.slide-link:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.gallery-controls{display:flex;align-items:center;justify-content:center;height:40px;gap:3px}
+.selections{display:flex;align-items:center}
+.selections button{width:31px;display:grid;place-items:center;height:42px;border-radius:20px}
+.selections button:after{content:"";display:block;height:10px;width:10px;border-radius:9px;background:#fffd;transition:width .28s,background-color .28s;box-shadow:0 1px 4px #3011454a}
+.selections button[aria-current=true]:after{width:27px;background:#ffe177}
+.selections button:hover:after{background:#fff2bd}
+.autoplay{display:grid;place-items:center;width:44px;height:44px;color:white;border-radius:50%;position:relative}
+.autoplay:before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid #fffb;background:#33175647;transition:background .22s}
+.autoplay:hover:before{background:#331658bd}
+.autoplay span{width:9px;height:11px;border-inline:3px solid currentColor;position:relative}
+.autoplay.stopped span{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:none;margin-left:2px}
+.slide-tools :focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:20px}
+.gallery-status{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.balloons{pointer-events:auto;border-radius:50%;z-index:3;touch-action:manipulation}
+.balloons img{transition:transform .35s var(--spring);pointer-events:none}
+.balloons:hover img{transform:translateY(-5%) rotate(6deg)}
+.balloons.jiggle img{animation:balloon-pop .9s var(--spring)}
+@keyframes balloon-pop{0%,100%{transform:none}28%{transform:translateY(-15%) rotate(-14deg) scale(1.08)}64%{transform:translateY(6%) rotate(10deg)}}
+.hero-visual .shine{pointer-events:none}
+.toy-launch{position:absolute;right:-5.5%;bottom:-8%;aspect-ratio:1;width:28%;z-index:3;border-radius:50%;background:none;touch-action:manipulation;cursor:grab;user-select:none;-webkit-user-select:none}
+.toy-launch:active{cursor:grabbing}
+.toy-launch:before{content:"";position:absolute;inset:83% 11% 4%;background:#45217530;border-radius:50%;filter:blur(5px);pointer-events:none}
+#plaything{position:absolute;inset:-45% -25% -5%;width:150%;height:150%;pointer-events:none}
+.stand-in{display:block;width:100%;position:absolute;inset:auto 0 6%;aspect-ratio:1.35;pointer-events:none}
+.stand-in img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.toy-launch.rendered .stand-in{display:none}
+.toy-launch:not(.rendered).pop .stand-in{animation:hop .74s var(--spring)}
+#sprinkles{position:absolute;inset:-13% -11%;width:122%;height:126%;z-index:4;pointer-events:none}
+.zora-hello{width:32%;left:-14%}
+.hero-visual .speech{bottom:2%}
+@media(max-width:1100px){.hero-visual{--inset:8px;--size:44px}.slide-tools{bottom:3px}.selections button{width:29px}.hero-visual .speech{bottom:-3%}.toy-launch{right:-5%}}
+@media(max-width:920px){.gallery-window{height:385px}.zora-hello{left:-13%;width:34%;bottom:-9%}}
+@media(max-width:800px){
+ .gallery-window{height:clamp(285px,68vw,435px)}.hero-visual{--inset:12px}
+ .hero-visual .zora-hello{left:-6%;bottom:-14%;width:30%}
+ .hero-visual .speech{bottom:0;left:76%}
+ .slide-tools{bottom:6px}.slide-link{font-size:1.49rem}
+ .toy-launch{right:-4%;bottom:-9%}
+}
+@media(max-width:560px){
+ .gallery-window{height:clamp(261px,74vw,355px)}
+ .hero-visual{--inset:3px}.hero-visual .zora-hello{left:-7%;width:32%;bottom:-17%}
+ .hero-visual .speech{bottom:0;left:70%}
+ .photo-frame{box-shadow:4px 8px 0 var(--rim)}
+ .photo-frame:after{background:linear-gradient(0deg,#24123cdd 0%,#3219468c 17%,transparent 39%)}
+ .browse{background:transparent;box-shadow:none}
+ .browse:after{content:"";background:#fffffff0;box-shadow:0 2px 9px #30134924;position:absolute;inset:4px;border-radius:50%;z-index:-1}
+ .browse:before{width:9px;height:9px;border-width:2.5px}
+ .slide-tools{bottom:0}.slide-link{font-size:clamp(1rem,5.1vw,1.4rem);min-height:32px;padding:2px 7px}
+ .selections button{width:26px;height:38px}
+ .selections button:after{width:8px;height:8px}
+ .selections button[aria-current=true]:after{width:22px}
+ .gallery-controls{gap:0;height:36px}
+ .autoplay{width:38px;height:38px}.autoplay:before{inset:6px}
+ .toy-launch{width:28%;right:-6%;bottom:-12%}
+}
+@media(max-width:365px){
+ .hero-visual .zora-hello{left:-8%;bottom:-17%}
+ .hero-visual .speech{bottom:-2%;left:68%}
+ .toy-launch{right:-7%;width:28%}
+ .selections button{width:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .browse:hover,.browse:active,.balloons:hover img{scale:1;transform:translateY(-50%)}
+ .balloons:hover img{transform:none}
+ .toy-launch.pop,.balloons.jiggle{outline:3px solid #ffbb42}
+}

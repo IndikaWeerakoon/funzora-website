@@ -1,0 +1,170 @@
+/* The party uses the same four palettes as the decoration selector. */
+#parties{--sky:#e2cbff;--accent:#ab70ef;--trim:#ff91bd;--light:#ffe2ac;--foil:#fdc44c;--gutter:max(4.5vw,50vw - 610px);--wash:0;--drift:0px;--mx:0px;--my:0px;position:relative;isolation:isolate;overflow:clip;background:#fff9f0;padding-block:clamp(95px,7vw,143px) 54px}
+#parties[data-palette="0"]{--sky:#ffd4e7;--accent:#f764a3;--trim:#ffafa7;--light:#ffe4cf;--foil:#e8a44b}
+#parties[data-palette="2"]{--sky:#b5ebff;--accent:#469de9;--trim:#50d8d8;--light:#cefff5;--foil:#ffbd3f}
+#parties[data-palette="3"]{--sky:#ecdaff;--accent:#ff799d;--trim:#49dacc;--light:#ffe0a2;--foil:#9b70ff}
+.party-sky,.party-haze,.party-dust{position:absolute;inset:0;pointer-events:none}
+.party-sky{z-index:-1;background:var(--sky);transition:background-color .6s}
+.party-sky:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 44% 16%,#fffdf8 16%,#fffafa91 54%,transparent 96%),linear-gradient(180deg,#fff7e8,transparent 42%,#ffffff33 62%,#ffecdc 100%);opacity:calc(1 - var(--wash)*.42)}
+.party-haze{background:radial-gradient(ellipse 33% 42% at 5% 76%,var(--light),transparent),radial-gradient(ellipse 50% 51% at 90% 74%,var(--light),transparent),linear-gradient(transparent 25%,#fff9f5bb 72%,#fde6f0);opacity:var(--wash)}
+.party-dust{overflow:hidden;transform:translateY(var(--drift))}
+.party-dust i{position:absolute;display:block;background:var(--c);border-radius:30%;pointer-events:none}
+.party-dust .twinkle{clip-path:polygon(50% 0,64% 35%,100% 50%,65% 64%,50% 100%,36% 64%,0 50%,35% 35%);animation:tinsel 3.4s ease-in-out infinite alternate}
+.party-dust .glimmer{border-radius:100%;background:white;filter:blur(2px);box-shadow:0 0 10px 3px #fff9df}
+@keyframes tinsel{to{rotate:48deg;scale:.69;opacity:.54}}
+.party-garland{position:absolute;top:-4px;left:0;width:100%;height:clamp(73px,6.2vw,123px);z-index:-1;pointer-events:none;filter:drop-shadow(0 4px 5px #98558421)}
+.party-garland path{transition:fill .45s}
+.party-hello,.party-planner,.party-food-title{position:relative}
+.party-hello{max-width:none}
+#birthday-title{max-width:76%}
+#parties .party-intro{max-width:min(720px,73%);margin-bottom:34px}
+.party-wing{pointer-events:none;position:absolute;top:0;bottom:0;width:var(--gutter)}
+.west{right:100%}.east{left:100%}
+.party-bunch{position:absolute;pointer-events:none;right:0;top:-28px;width:21%;height:155px}
+.party-orb{position:absolute;aspect-ratio:1/1.18;pointer-events:auto;translate:var(--mx) calc(var(--my) + var(--drift));transition:translate .38s ease-out;animation:orb-bob 4s ease-in-out infinite alternate;animation-delay:var(--lag);border-radius:50%;touch-action:manipulation}
+.orb-skin{position:absolute;inset:0;display:block;border-radius:50% 50% 50% 50% / 45% 45% 55% 55%;background:radial-gradient(ellipse at 30% 17%,white 0%,#ffffffba 3%,#ffffff23 13%,transparent 23%),radial-gradient(ellipse at 69% 78%,#fff5f93d,transparent 32%),radial-gradient(ellipse at 38% 36%,#ffffff71,transparent 59%,#5c154431 82%),var(--orb);box-shadow:inset 3px 3px 6px #ffffffc9,inset -3px -5px 8px #5203551c,0 11px 17px #71366a1a;transition:background-color .55s,scale .24s var(--spring)}
+.orb-skin:before{content:"";position:absolute;inset:8% 14% 52% 18%;border-radius:50%;border-top:2px solid #fff9;transform:rotate(-22deg)}
+.orb-skin:after{content:"";position:absolute;top:98%;left:44%;width:12%;height:8%;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);background:var(--orb)}
+.party-orb svg{position:absolute;top:104%;left:26%;width:48%;height:115%;pointer-events:none;overflow:visible}
+.party-orb:hover .orb-skin,.party-orb:focus-visible .orb-skin{scale:1.07}
+@keyframes orb-bob{from{transform:translateY(4px) rotate(-5deg)}to{transform:translateY(-9px) rotate(6deg)}}
+.party-bunch .party-orb:nth-child(1){left:3%;top:17%;width:37%;--orb:var(--trim)}
+.party-bunch .party-orb:nth-child(2){left:49%;top:12%;width:32%;--orb:var(--foil)}
+.party-bunch .party-orb:nth-child(3){left:27%;top:-6%;width:40%;--orb:var(--accent)}
+.party-bunch .party-orb svg{height:78%}
+.party-wing .party-orb{width:clamp(54px,46%,155px)}
+.west .party-orb:first-child{top:-15%;right:11%;--orb:var(--accent)}
+.west .party-orb:nth-child(2){top:-4%;right:45%;--orb:var(--foil);width:clamp(52px,34%,110px)}
+.west .party-orb:nth-child(3){top:54%;right:23%;--orb:var(--trim);width:clamp(56px,40%,124px)}
+.east .party-orb:first-child{left:16%;top:19%;--orb:var(--trim)}
+.east .party-orb:nth-child(2){left:8%;top:64%;width:clamp(54px,36%,118px);--orb:var(--accent)}
+.east .party-orb:nth-child(3){left:39%;top:56%;--orb:var(--foil);width:clamp(48px,25%,90px)}
+#parties .party-choice{box-shadow:0 12px 30px #5731790c}
+#parties .decoration-card{transition:box-shadow .4s;box-shadow:0 10px 26px #65379610,0 0 0 3px color-mix(in srgb,var(--accent) 27%,transparent)}
+#parties .themes label:has(:checked){border-color:color-mix(in srgb,var(--accent) 70%,#4c176e);background:color-mix(in srgb,var(--sky) 38%,white)}
+.party-food-section{position:relative}
+.chef-zora{position:absolute;width:min(calc(var(--gutter) - 32px),245px);top:55px;right:calc(100% + 14px);z-index:1;isolation:isolate;transform-origin:bottom center;border-radius:44%}
+.chef-portrait,.chef-treat,.wish-gift,.wish-cake img{filter:drop-shadow(0 8px 6px #6c3c6730)}
+.chef-portrait{width:100%;transition:transform .45s var(--spring)}
+.chef-zora:hover .chef-portrait{transform:rotate(-4deg)}
+.chef-treat{position:absolute;top:10%;right:4%;width:37%;opacity:0;pointer-events:none}
+.chef-note:empty{display:none}
+.chef-note{position:absolute;bottom:97%;right:0;width:max-content;padding:6px 14px;border-radius:20px 20px 4px 20px;background:white;box-shadow:0 4px 14px #71357820;color:#68318c;font-weight:700}
+.wish-scene{position:relative;margin-top:16px;isolation:isolate}
+.wish-setting{position:absolute;bottom:-190px;top:-120px;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background-position:center bottom;background-size:100% 100%;background-repeat:no-repeat;mask-image:linear-gradient(transparent,#000 33%);transition:filter .6s}
+#parties.near-party .wish-setting{background-image:url(table.webp)}
+#parties[data-palette="0"] .wish-setting{filter:hue-rotate(12deg) saturate(1.2)}
+#parties[data-palette="2"] .wish-setting{filter:hue-rotate(-94deg)}
+#parties[data-palette="3"] .wish-setting{filter:saturate(1.42)}
+.wish-table{width:min(77%,890px);margin:auto;height:clamp(270px,22vw,335px);display:flex;align-items:end;justify-content:center;gap:3%;position:relative}
+.wish-host{position:relative;width:22%;margin-left:1%;transform-origin:bottom}
+.wish-cake{position:relative;width:27%;margin-bottom:1%;border-radius:28px;transform-origin:bottom;transition:scale .25s var(--spring)}
+.wish-cake img{width:100%}
+.wish-cake:hover{scale:1.045}
+.candles{position:absolute;left:31%;width:38%;height:21%;bottom:81%;display:flex;justify-content:space-evenly;align-items:end}
+.candles i{display:block;width:13%;height:86%;border-radius:12%;background:linear-gradient(90deg,#a8518438,#fff5 35%,#a8518444),repeating-linear-gradient(-35deg,#fff 0 4px,var(--colour,#b880f7) 4px 10px);box-shadow:2px 3px 3px #90308031;position:relative}
+.candles i:nth-child(2){height:100%;--colour:#ff87ad}
+.candles i:nth-child(3){--colour:#37bddd}
+.candles i:before{content:"";position:absolute;width:22%;height:19%;left:39%;bottom:100%;background:#673626}
+.candles i:after{content:"";position:absolute;width:145%;aspect-ratio:.65;bottom:106%;left:-22%;background:radial-gradient(ellipse at 50% 72%,white 10%,#fff4a0 32%,#ffab11 60%,#fe6826 80%);box-shadow:0 0 7px 3px #ffcc43b8,0 0 26px 9px #fff886a6;border-radius:80% 20% 55% 45%/72% 43% 57% 28%;transform-origin:bottom;animation:flame .36s alternate ease-in-out infinite}
+.candles i:nth-child(2):after{animation-delay:-.23s}
+@keyframes flame{from{transform:skewX(-13deg) scale(.97)}to{transform:skewX(4deg) scale(1,1.1)}}
+.wished .candles i:after{display:none}
+.wish-copy{align-self:center;order:-1;text-align:center;width:35%;margin-top:4%;color:#502071}
+.wish-copy h3{font-size:clamp(2.1rem,3.45vw,3.15rem);text-shadow:0 2px 0 white;text-wrap:balance}
+.wished h3{font-size:clamp(1.55rem,2.3vw,2.25rem)}
+.wish-tap{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:8px;padding:7px 16px;background:#fff;border:1px solid #debbeb;box-shadow:0 4px #ca9ce0;border-radius:28px;font-weight:700;color:var(--darkPurple);margin-top:14px}
+.wish-tap:hover{background:#f7edff}
+#parties .party-bottom{margin-top:16px;background:#ffffffed;box-shadow:0 8px 24px #7d417925;border:2px solid white;position:relative}
+@media(max-width:1580px){
+ #parties .party-food-title{min-height:105px;display:flex;align-items:end}
+ .chef-zora{width:119px;right:7%;top:auto;bottom:0}
+ .chef-note{right:87%;bottom:46%;border-radius:20px 20px 4px 20px}
+ .party-food-section:has(.chef-zora){margin-top:28px}
+}
+@media(max-width:1470px){
+ .party-wing .party-orb:nth-child(2){display:none}
+ .party-wing.east .party-orb{display:none}
+ .party-wing.west .party-orb{right:24%;width:clamp(56px,6.3vw,90px)}
+ .party-wing.west .party-orb:nth-child(3){top:46%}
+ .wish-setting{background-size:cover}
+}
+@media(max-width:1080px){
+ .party-bunch{width:23%;right:-1%}
+ .wish-table{width:89%;height:255px}
+ .wish-copy{width:38%}
+ .wish-setting{bottom:-160px;top:-65px}
+ .party-hello{min-height:154px}
+ .party-wing{display:none}
+}
+@media(max-width:780px){
+ .wish-table{width:97%;height:215px}
+ .wish-copy h3{font-size:1.8rem}
+ .wish-tap{font-size:.9rem;padding:5px 11px;gap:4px}
+ .wish-setting{bottom:-190px}
+ .party-bunch{top:12px}
+}
+@media(max-width:690px){
+ #parties{padding-top:84px;padding-bottom:36px}
+ .party-bunch{width:28%;right:0;top:0;height:116px}
+ .party-bunch .party-orb{min-width:44px}
+ .party-bunch .party-orb:nth-child(2){left:58%}
+ .party-bunch .party-orb:nth-child(3){top:-11%;left:29%;width:46%}
+ .party-bunch .party-orb:nth-child(1){left:-7%;top:17%;width:45%}
+ #birthday-title{max-width:71%}
+ #parties .party-intro{max-width:100%;margin-bottom:26px}
+ .party-bunch .party-orb svg{height:58%}
+ .party-garland{height:63px}
+ .party-hello{min-height:0}
+ .chef-zora{right:3%;width:clamp(88px,24vw,107px)}
+ .chef-note{bottom:70%;right:99%;font-size:.86rem;padding:4px 9px}
+ #parties .party-food-title{min-height:93px}
+ #parties .party-food-title h3{max-width:65%}
+ .wish-table{width:min(90%,380px);height:auto;justify-content:center;gap:7%;padding-top:110px}
+ .wish-copy{position:absolute;top:3px;left:0;margin:0;width:100%}
+ .wish-copy h3{font-size:1.8rem}
+ .wished h3{font-size:1.37rem}
+ .wish-host{width:35%}
+ .wish-cake{width:43%}
+ .wish-tap{margin-top:7px}
+ .wish-setting{bottom:-240px;top:-40px;background-size:auto 100%;mask-image:linear-gradient(transparent,#000 24%)}
+ .wish-scene{margin-top:27px}
+ #parties .party-bottom{margin-top:10px}
+}
+@media(max-width:380px){
+ .party-bunch{right:3%}
+ .party-bunch .party-orb:nth-child(2){top:28%}
+ .party-bunch .party-orb:nth-child(3){top:-2%}
+ .wish-copy h3{font-size:1.56rem}
+ .wished h3{font-size:1.2rem}
+}
+#parties:not(.in-party) :is(.party-orb,.twinkle),#parties:not(.in-party) .candles i:after{animation-play-state:paused}
+#parties.still :is(.party-orb,.twinkle),#parties.still .candles i:after{animation:none;translate:none;transition:none}
+@media(prefers-reduced-motion:reduce){
+ #parties *,#parties *:before,#parties *:after{animation:none!important;transition:none!important}
+}
+/* Keep the scenery behind the cards and the tabletop under the cake. */
+.party-garland{z-index:0}
+.party-food-section{z-index:1}
+.wish-setting{top:-120px;bottom:-137px;background-size:100% 100%;mask-image:linear-gradient(transparent,#000 31%,#000 86%,transparent 100%)}
+#parties .wish-cake{margin-bottom:0}
+#parties .party-bottom{margin-top:21px}
+.wish-host:before,.wish-cake:before{content:"";position:absolute;bottom:0;left:4%;right:4%;height:11%;border-radius:50%;background:#73376847;filter:blur(7px);pointer-events:none}
+.wish-host:before{z-index:-1}
+.wish-gift{position:relative}
+.wish-gift:after{content:'';position:absolute;left:10%;top:51%;width:22%;aspect-ratio:2.45;background:white url(../assets/logo.webp) center/90% auto no-repeat;border-radius:14%;rotate:-10deg}
+.wish-gift img{width:100%}
+@media(max-width:1580px){
+ #parties .party-food-title{min-height:119px}
+ .chef-zora{width:112px}
+}
+@media(max-width:1080px){
+ .wish-setting{bottom:-104px;background-size:auto 100%;top:-100px}
+}
+@media(max-width:690px){
+ .wish-setting{bottom:-112px;top:-110px}
+ .chef-zora{width:clamp(86px,23vw,102px)}
+ #parties .party-food-title{min-height:clamp(93px,25vw,111px)}
+ .party-bunch{top:6px}
+ .party-dust{opacity:.76}
+}
