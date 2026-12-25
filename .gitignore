@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# npm
+node_modules/
+npm-debug.log*
+
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Local environment files
+.env
+.env.*
+!.env.example

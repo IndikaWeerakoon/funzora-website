@@ -1,0 +1,24 @@
+{
+  "name": "funzora-website",
+  "version": "1.0.0",
+  "description": "Funzora is an indoor playground in Kadawatha, Sri Lanka. This website lets families explore the playground with Kavi and Zora the tiger cub, browse Learn & Grow activities, compare birthday party options, and plan a visit.",
+  "main": "adventure.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IndikaWeerakoon/funzora-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/IndikaWeerakoon/funzora-website/issues"
+  },
+  "homepage": "https://github.com/IndikaWeerakoon/funzora-website#readme",
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

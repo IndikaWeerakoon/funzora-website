@@ -1,0 +1,47 @@
+name: Deploy Funzora
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: funzora-production
+      cancel-in-progress: false
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+
+      - name: Install Wrangler
+        run: npm ci
+
+      - name: Prepare static files
+        run: |
+          site_dir="$RUNNER_TEMP/funzora-site"
+          mkdir -p "$site_dir"
+          rsync -a --exclude='.DS_Store' index.html ./*.css ./*.js \
+            assets care party play vendor world "$site_dir/"
+
+      - name: Deploy to Cloudflare Workers
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npx wrangler deploy --assets "$RUNNER_TEMP/funzora-site" \
+            --name funzora --compatibility-date 2025-09-09
