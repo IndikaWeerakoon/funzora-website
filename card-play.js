@@ -216,13 +216,26 @@ function prepare(button) {
   const sheet = asset ? new Image() : null;
   const original = label.textContent;
   const scene = create(ctx, sheet, label);
+  const sceneName = {
+    ball:'Indoor Play',
+    blocks:'Learn & Grow',
+    cake:'Birthday Parties'
+  }[button.dataset.toy] || button.closest('.experience')?.querySelector('h3')?.textContent.trim() || 'Experiences';
   let raf = 0, start = 0, loading = Boolean(asset), visible = false;
-  let pendingTap = false;
+  let pendingTap = false, trackedComplete = false;
   function paint(time) {
     raf = 0;
     if (loading) return;
     const elapsed = Math.max(0, (time - start) / 1000);
     const finish = !start || still() || !visible || document.hidden || elapsed >= scene.duration;
+    if (start && elapsed >= scene.duration && !trackedComplete) {
+      trackedComplete = true;
+      window.fzTrack?.('play_scene_complete', {
+        scene_name: sceneName,
+        toy: button.dataset.toy,
+        duration_seconds: Math.round(scene.duration)
+      });
+    }
     ctx.clearRect(0, 0, 960, 640);
     scene.draw(elapsed, finish);
     if (!finish) raf = requestAnimationFrame(paint);
@@ -262,6 +275,12 @@ function prepare(button) {
   observer.observe(button);
   function play() {
     cancelAnimationFrame(raf);
+    trackedComplete = false;
+    window.fzTrack?.('play_scene_start', {
+      scene_name: sceneName,
+      toy: button.dataset.toy,
+      reduced_motion: still()
+    });
     feedback.textContent = scene.launch();
     start = performance.now();
     paint(start);

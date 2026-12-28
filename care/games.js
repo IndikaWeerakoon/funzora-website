@@ -66,12 +66,26 @@ export function phone(section,motion,celebrate,awards){
    return;
   }
   desk.dataset.room=room;
+  window.fzTrack?.('care_activity_start',{
+   section_name:'supervised',
+   activity:names[room],
+   activity_index:room+1,
+   already_completed:awards.has(room)
+  });
   note.textContent=instructions[room];
   start(abort.signal);
  }
  function end(won){
   finished=true;
   awards.add(room);syncLabels();
+  if(won){
+   window.fzTrack?.('care_activity_complete',{
+    section_name:'supervised',
+    activity:names[room],
+    activity_index:room+1,
+    total_stars:awards.size
+   });
+  }
   const win=button(desk,'toy-win');
   const star=sprite(win,image('star'));
   complete.hidden=false;

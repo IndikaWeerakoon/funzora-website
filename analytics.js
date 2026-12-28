@@ -5,9 +5,16 @@
 (() => {
   'use strict';
 
+  // Sends to direct GA4 (gtag) and GTM-compatible dataLayer objects.
+  // Do not configure both paths for the same GA4 property or events double-count.
+  const debug = new URLSearchParams(window.location.search).has('fz_debug');
   const track = (name, params = {}) => {
+    if (debug) console.info('[Funzora track]', name, params);
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: name, ...params });
     if (typeof window.gtag === 'function') window.gtag('event', name, params);
   };
+  window.fzTrack = track;
 
   const sections = Array.from(document.querySelectorAll('main > section'));
   const sectionName = section => section.id || section.classList[0] || 'section';
@@ -159,6 +166,21 @@
     if (el.closest('a[href^="https://wa.me/"], a[href^="https://api.whatsapp.com/"]')) {
       track('whatsapp_click', { section_name: area });
     }
+    if (el.matches('a[href^="#"]')) {
+      const href = el.getAttribute('href') || '';
+      if (href.length > 1) {
+        track('nav_click', {
+          section_name: area,
+          link_text: label,
+          target_section: href.slice(1)
+        });
+      }
+    }
+    if (el.matches('a[href^="mailto:"]')) {
+      track('contact_click', { section_name: area, method: 'email' });
+    } else if (el.matches('a[href^="tel:"]')) {
+      track('contact_click', { section_name: area, method: 'phone' });
+    }
   }, { passive: true });
 
   // --- FAQ open/close ------------------------------------------------------
@@ -177,12 +199,23 @@
   const enquiryForm = document.getElementById('enquiry-form');
   if (enquiryForm) {
     enquiryForm.addEventListener('submit', () => {
-      const service = document.getElementById('service');
-      const pkg = document.getElementById('party-package');
+      const value = id => {
+        const el = document.getElementById(id);
+        return el && !el.disabled ? el.value : '';
+      };
+      const checked = id => Boolean(document.getElementById(id)?.checked);
+      const pkg = value('party-package');
       track('enquiry_submit', {
         section_name: 'enquiry-dialog',
-        service: service ? service.value : 'unknown',
-        party_package: pkg && pkg.offsetParent !== null ? pkg.value : ''
+        service: value('service') || 'unknown',
+        party_package: pkg,
+        decorations: checked('party-decor'),
+        catering: checked('party-catering'),
+        theme: value('enquiry-theme'),
+        date_chosen: Boolean(value('date')),
+        time_provided: Boolean(value('party-time').trim()),
+        guests_provided: Boolean(value('party-guests')),
+        menu_notes_provided: Boolean(value('party-menu-notes').trim())
       });
     });
   }

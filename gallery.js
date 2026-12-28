@@ -107,6 +107,13 @@ function changeTo(index, manual=true, direction=0) {
   setTitle(selected,manual);
   if(previous!==selected) {
     toy.select(selected);
+    if(manual) {
+      window.fzTrack?.('gallery_slide',{
+        slide_index:selected+1,
+        slide_name:faces[selected].dataset.name,
+        direction:delta>0?'next':'previous'
+      });
+    }
     if(!reduced.matches && manual) {
       shot.fire(delta > 0 ? .89 : .11,.76,selected,12);
     }
@@ -136,7 +143,9 @@ root.querySelector('.after').addEventListener('click',()=>changeTo(selected+1,tr
 selectors.forEach((button,index)=>button.addEventListener('click',()=>changeTo(index)));
 toggle.addEventListener('click',()=>{
   hoverHold=false;
-  setAuto(!auto);
+  const next=!auto;
+  setAuto(next);
+  window.fzTrack?.('gallery_autoplay_toggle',{playing:next});
 });
 root.addEventListener('keydown',event=>{
   if(event.altKey||event.ctrlKey||event.metaKey||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
@@ -185,6 +194,7 @@ function endSwipe(event){
   } else {
     if(event.type==='pointerup' && Math.hypot(dx,event.clientY-down.y)<8){
       setAuto(false);
+      window.fzTrack?.('gallery_scene_tap',{slide_name:faces[selected].dataset.name});
       const bounds=root.getBoundingClientRect();
       shot.fire((event.clientX-bounds.left)/bounds.width,(event.clientY-bounds.top)/bounds.height,selected,20);
       toy.play();
@@ -207,6 +217,7 @@ root.addEventListener('pointermove',e=>{
 });
 let balloonTimer;
 balloons.addEventListener('click',()=>{
+  window.fzTrack?.('gallery_balloon_click',{slide_name:faces[selected].dataset.name});
   setAuto(false);
   clearTimeout(balloonTimer);
   balloons.classList.remove('jiggle');
@@ -218,10 +229,15 @@ balloons.addEventListener('click',()=>{
 launch.addEventListener('pointerdown',()=>setAuto(false));
 launch.addEventListener('click',()=>{
   setAuto(false);
+  window.fzTrack?.('gallery_toy_click',{slide_name:faces[selected].dataset.name,action:toyLabels[selected]});
   toy.play();
   shot.fire(.88,.86,selected,24);
 });
-root.querySelector('.zora').addEventListener('click',()=>{setAuto(false);toy.play();});
+root.querySelector('.zora').addEventListener('click',()=>{
+  setAuto(false);
+  window.fzTrack?.('gallery_scene_toy_click',{slide_name:faces[selected].dataset.name});
+  toy.play();
+});
 function visibility(){
   toy.wake(inView&&!document.hidden&&!activeDialog());
   if(!inView||document.hidden||activeDialog())shot.stop();

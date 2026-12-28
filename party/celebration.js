@@ -56,6 +56,7 @@ function dress(){
    b.innerHTML='<svg aria-hidden="true" viewBox="0 0 50 120" preserveAspectRatio="none"><path d="M25 0C58 52 -4 57 25 85Q37 99 19 117" fill="none" stroke="#ad7f71" stroke-width="1.35" vector-effect="non-scaling-stroke" opacity=".67"/></svg><span class="orb-skin"></span>';
    b.onclick=()=>{
     if(b.classList.contains('popping'))return;
+    window.fzTrack?.('party_balloon_pop',{section_name:'parties'});
     b.classList.add('popping');
     if(!still)window.confetti?.(b,14,74);
     const pop=b.animate(still?[{opacity:.3},{opacity:1}]:[{scale:1},{scale:1.12,offset:.09},{scale:.25,opacity:0,offset:.14},{scale:.3,opacity:0,transform:'translateY(80px)',offset:.49},{scale:1.05,opacity:1,offset:.88},{scale:1}],{duration:still?260:1100});
@@ -67,6 +68,7 @@ function dress(){
 }
 let treatTimer;
 chef.onclick=()=>{
+ window.fzTrack?.('party_chef_click',{section_name:'parties'});
  clearTimeout(treatTimer);
  $('.chef-note').textContent='A cupcake for you!';
  const treat=$('.chef-treat');
@@ -77,6 +79,7 @@ chef.onclick=()=>{
 };
 function makeWish(){
  const done=wish.classList.toggle('wished');
+ window.fzTrack?.('party_cake_click',{section_name:'parties',state:done?'wished':'relit'});
  cake.setAttribute('aria-label',done?'Light the birthday candles again':'Blow out the birthday candles');
  $('.wish-copy h3').textContent=done?'Your magical birthday awaits!':'Make a wish!';
  $('.wish-tap span').textContent=done?'Light them again':'Tap the candles';

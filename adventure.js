@@ -57,6 +57,7 @@ function quiet(){
 }
 pause.addEventListener('click',()=>{
  paused=!paused;freeze=paused;
+ window.fzTrack?.('adventure_pause_toggle',{paused});
  if(!paused){prepareMotion();onScroll()}
  quiet()
 });
@@ -78,6 +79,8 @@ function updateChapter(index){
  toy.setAttribute('aria-label',names[index]);toy.title=names[index];
  find('#scroll-caption').textContent=walking?(index===5?'More below':'Scroll to run'):'Scroll to browse';
  journey.classList.toggle('away',index>0);
+ window.fzTrack?.('adventure_chapter_view',{chapter_index:index+1,chapter_name:labels[index]});
+ if(index===5)window.fzTrack?.('adventure_complete',{chapter_name:labels[index]});
  tAction=tJump=tFly=-99;autoTime=Infinity;dismiss();
  if(walking&&!paused&&!guided)prepareTrip(index,direction);
 }
@@ -103,9 +106,10 @@ function activate(manual=true){
  if(chapter===3||(manual&&chapter!==2))shower(toy,chapter===3?38:18);
  invalidate()
 }
-guide.addEventListener('click',()=>{if(!paused){tiger.load(13,'high');tFly=now;shower(guide,9)}speak(tips[chapter]);invalidate()});
-toy.addEventListener('click',()=>activate());
+guide.addEventListener('click',()=>{window.fzTrack?.('adventure_hint',{chapter_name:labels[chapter]});if(!paused){tiger.load(13,'high');tFly=now;shower(guide,9)}speak(tips[chapter]);invalidate()});
+toy.addEventListener('click',()=>{window.fzTrack?.('adventure_action',{action:'toy',chapter_name:labels[chapter],interaction:names[chapter]});activate()});
 runner.addEventListener('click',()=>{
+ window.fzTrack?.('adventure_action',{action:'kavi',chapter_name:labels[chapter],interaction:names[chapter]});
  if(paused){speak('Hi, I’m Kavi!');return}
  boy.load(9,'high');boy.load(10,'high');tJump=now;if(chapter===2||chapter===4||chapter===3)activate();else shower(runner,12);invalidate()
 });
@@ -170,7 +174,11 @@ function walkTo(i){
   releaseNavigation();invalidate()
  }
 }
-all('[data-walk]').forEach(b=>b.addEventListener('click',()=>walkTo(+b.dataset.walk)));
+all('[data-walk]').forEach(b=>b.addEventListener('click',()=>{
+ const next=+b.dataset.walk;
+ window.fzTrack?.('adventure_cta_click',{from_chapter:chapter+1,target_chapter:next+1,target_name:labels[next],journey_started:walking});
+ walkTo(next)
+}));
 function releaseNavigation(){guided=null}
 for(const event of ['wheel','touchstart','pointerdown'])window.addEventListener(event,releaseNavigation,{passive:true});
 const startButton=find('.begin');

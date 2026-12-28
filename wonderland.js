@@ -127,6 +127,7 @@ function updateHunt() {
   $('.speech').textContent = collected.has('hello') ? 'You found me!' : 'Hi, I’m Zora!';
 }
 function openHunt(celebrate=false) {
+  window.fzTrack?.('hunt_open', { found_count: collected.size, completed: collected.size === stars.length });
   updateHunt();
   $('.toast').classList.remove('visible');
   $('.toast').textContent = '';
@@ -136,6 +137,7 @@ function openHunt(celebrate=false) {
 }
 $('.hunt-open').addEventListener('click', () => openHunt());
 hintButton.addEventListener('click', () => {
+  window.fzTrack?.('hunt_hint', { found_count: collected.size });
   const missing = stars.find(s => !collected.has(s.dataset.star));
   if (!missing) return;
   hint.textContent = clues[missing.dataset.star];
@@ -167,7 +169,9 @@ for (const star of stars) {
     collected.add(name);
     playing = true;
     updateHunt();
+    window.fzTrack?.('hunt_star_found', { star_name: name, found_count: collected.size });
     if (collected.size === stars.length) {
+      window.fzTrack?.('hunt_complete', { found_count: collected.size });
       openHunt(true);
     } else {
       confetti(star,18,95);
@@ -184,6 +188,7 @@ const partyTheme = $('#enquiry-theme');
 const themeField = $('#theme-field');
 let chosenTheme = null;
 function previewTheme(i) {
+  const previous = chosenTheme;
   themes[i].checked = true;
   chosenTheme = themes[i].value;
   partyTheme.value = chosenTheme;
@@ -192,6 +197,9 @@ function previewTheme(i) {
   image.alt = chosenTheme + ' party with ' + descriptions[i];
   $('.theme-caption').textContent = chosenTheme;
   animateOnce($('#stage'),'switching',380);
+  if (previous !== chosenTheme) {
+    window.fzTrack?.('party_theme_select', { section_name: 'parties', theme: chosenTheme });
+  }
 }
 themes.forEach((radio,i) => {
   radio.addEventListener('change', () => { if (chosenTheme !== radio.value) previewTheme(i); });
@@ -240,6 +248,15 @@ partyTheme.addEventListener('change', () => {
   else chosenTheme = '';
 });
 $$('[data-enquire]').forEach(button => button.addEventListener('click',() => {
+  const origin = button.closest('main > section')?.id
+    || (button.closest('header') ? 'header' : button.closest('#toy-pole') ? 'play-pole' : 'other');
+  window.fzTrack?.('enquiry_open', {
+    section_name: origin,
+    service: button.dataset.enquire,
+    package: button.dataset.package || '',
+    addons: button.dataset.addons || '',
+    party_theme: chosenTheme || ''
+  });
   const today = new Date();
   date.min = [today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
   service.value = button.dataset.enquire;
