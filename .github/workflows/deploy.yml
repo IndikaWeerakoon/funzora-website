@@ -35,7 +35,7 @@ jobs:
         run: |
           site_dir="$RUNNER_TEMP/funzora-site"
           mkdir -p "$site_dir"
-          rsync -a --exclude='.DS_Store' index.html ./*.css ./*.js \
+          rsync -a --exclude='.DS_Store' index.html robots.txt sitemap.xml ./*.css ./*.js \
             assets care party play vendor world "$site_dir/"
 
       - name: Deploy to Cloudflare Workers
