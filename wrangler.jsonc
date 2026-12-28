@@ -5,6 +5,8 @@
   "workers_dev": true,
   "routes": [
     { "pattern": "funzora.lk", "custom_domain": true },
-    { "pattern": "www.funzora.lk", "custom_domain": true }
+    { "pattern": "www.funzora.lk", "custom_domain": true },
+    { "pattern": "funzoraworld.com", "custom_domain": true },
+    { "pattern": "www.funzoraworld.com", "custom_domain": true }
   ]
 }
